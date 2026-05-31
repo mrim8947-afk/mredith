@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MrEditX</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .bg1,
+    .bg2 {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+    }
+
+    .bg1 {
+      background: #ff00ff;
+      top: -50px;
+      left: -50px;
+      opacity: 0.3;
+    }
+
+    .bg2 {
+      background: #00ffff;
+      bottom: -50px;
+      right: -50px;
+      opacity: 0.3;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ff4dff;
+      text-shadow: 0 0 15px #ff00ff;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff4dff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid #ff4dff55;
+      border-radius: 50px;
+      color: #ff99ff;
+      margin-bottom: 20px;
+      background: rgba(255,0,255,0.08);
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      color: #aaa;
+      max-width: 700px;
+      margin: auto;
+      font-size: 18px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 28px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .btn-main {
+      background: #ff00ff;
+      color: white;
+      box-shadow: 0 0 25px #ff00ff88;
+    }
+
+    .btn-main:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-second {
+      border: 1px solid #00ffff88;
+      color: #00ffff;
+    }
+
+    section {
+      padding: 80px 20px;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 50px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 30px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      border-color: #ff00ff;
+      transform: translateY(-5px);
+    }
+
+    .video {
+      height: 180px;
+      background: #1d1d1d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      color: #ff99ff;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 50px;
+      color: #00ffff;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: #aaa;
+    }
+
+    .chat-box {
+      max-width: 800px;
+      margin: auto;
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255,0,255,0.15);
+    }
+
+    .chat-header {
+      padding: 20px;
+      border-bottom: 1px solid #222;
+      color: #00ffff;
+      font-weight: bold;
+    }
+
+    .messages {
+      height: 300px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .message {
+      padding: 14px 18px;
+      border-radius: 18px;
+      margin-bottom: 15px;
+      max-width: 70%;
+    }
+
+    .bot {
+      background: #1f1f1f;
+      color: #ccc;
+    }
+
+    .user {
+      background: rgba(255,0,255,0.2);
+      margin-left: auto;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #222;
+      padding: 15px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      background: black;
+      border: 1px solid #333;
+      border-radius: 15px;
+      padding: 14px;
+      color: white;
+      outline: none;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      background: #ff00ff;
+      border: none;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 20px #ff00ff66;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #222;
+      color: #666;
+      margin-top: 50px;
+    }
+
+    @media(max-width:700px){
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg1"></div>
+<div class="bg2"></div>
+
+<header>
+  <div class="logo">MrEditX</div>
+
+  <nav>
+    <a href="#works">Работы</a>
+    <a href="#prices">Цены</a>
+    <a href="#chat">Чат</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">VIDEO EDITOR • TIKTOK • REELS • SHORTS</div>
+
+  <h1>
+    СТИЛЬНЫЙ<br>
+    МОНТАЖ ВИДЕО
+  </h1>
+
+  <p>
+    Создаю современные видео с эффектами, субтитрами,
+    переходами и динамичным стилем под TikTok и YouTube.
+  </p>
+
+  <div class="buttons">
+    <a class="btn btn-main" href="#chat">Написать мне</a>
+    <a class="btn btn-second" href="https://t.me/Gribochik">Telegram</a>
+  </div>
+</section>
+
+<section id="works">
+  <h2 class="title">МОИ РАБОТЫ</h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="video">VIDEO 1</div>
+      <div class="card-content">
+        <h3>TikTok Edit</h3>
+        <p>Современный монтаж с эффектами и субтитрами.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="video">VIDEO 2</div>
+      <div class="card-content">
+        <h3>Gaming Edit</h3>
+        <p>Динамичный игровой монтаж.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="video">VIDEO 3</div>
+      <div class="card-content">
+        <h3>Shorts Edit</h3>
+        <p>Монтаж YouTube Shorts под тренды.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <h2 class="title">ЦЕНЫ</h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-content">
+        <h3>START</h3>
+        <div class="price">300₽</div>
+
+        <ul>
+          <li>До 30 секунд</li>
+          <li>Музыка</li>
+          <li>Базовые эффекты</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <h3>PRO</h3>
+        <div class="price">700₽</div>
+
+        <ul>
+          <li>Субтитры</li>
+          <li>Переходы</li>
+          <li>Эффекты</li>
+          <li>TikTok стиль</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <h3>ULTRA</h3>
+        <div class="price">1500₽</div>
+
+        <ul>
+          <li>Полный монтаж</li>
+          <li>Sound Design</li>
+          <li>Цветокор</li>
+          <li>Превью</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chat">
+  <h2 class="title">ЧАТ</h2>
+
+  <div class="chat-box">
+    <div class="chat-header">Чат с MrEditX</div>
+
+    <div class="messages" id="messages">
+      <div class="message bot">
+        Привет 👋 Напиши какой монтаж тебе нужен.
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Написать сообщение...">
+      <button onclick="sendMessage()">Отправить</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 MrEditX — Neon Video Editing
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById('messageInput');
+  const messages = document.getElementById('messages');
+
+  if(input.value.trim() === '') return;
+
+  const msg = document.createElement('div');
+  msg.className = 'message user';
+  msg.innerText = input.value;
+
+  messages.appendChild(msg);
+
+  setTimeout(() => {
+    const reply = document.createElement('div');
+    reply.className = 'message bot';
+    reply.innerText = 'Спасибо за сообщение 🔥 Напиши мне в Telegram для заказа.';
+    messages.appendChild(reply);
+
+    messages.scrollTop = messages.scrollHeight;
+  }, 700);
+
+  input.value = '';
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
